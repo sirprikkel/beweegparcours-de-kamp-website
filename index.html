@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beweegparcours De Kamp — Buitensportparcours in Haps met houten toestellen. Gratis sporten in de openlucht. 5.0 sterren op Google. 24/7 geopend.">
+  <title>Beweegparcours De Kamp — Haps</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            energy: '#FF6B35',
+            'energy-dark': '#E85D2C',
+            'energy-light': '#FF8C5A',
+            electric: '#0EA5E9',
+            'electric-dark': '#0284C7',
+            charcoal: '#18181B',
+            slate: '#27272A',
+            zinc: '#3F3F46',
+            steel: '#71717A',
+            light: '#FAFAFA',
+            warm: '#FFF7ED',
+          },
+          fontFamily: {
+            display: ['Barlow Condensed', 'sans-serif'],
+            body: ['Barlow', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="https://analytics.code-lieshout.nl/prikkel" data-website-id="33b3393e-107c-4494-b499-32f68eb317ad"></script>
+  <style>
+    body { font-family: 'Barlow', sans-serif; }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(24,24,27,0.3) 0%, rgba(24,24,27,0.9) 100%);
+    }
+    .photo-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .photo-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 16px 48px rgba(255,107,53,0.2);
+    }
+    .feature-block {
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .feature-block:hover {
+      transform: translateY(-4px);
+      background-color: #FF6B35;
+      color: white;
+    }
+    .feature-block:hover svg { color: white; }
+    .feature-block:hover h3 { color: white; }
+    .feature-block:hover p { color: rgba(255,255,255,0.8); }
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(24,24,27,0.95); z-index:100; justify-content:center; align-items:center; cursor:pointer; }
+    .lightbox.active { display:flex; }
+    .lightbox img { max-width:90vw; max-height:90vh; border-radius:8px; object-fit:contain; }
+  </style>
+</head>
+<body class="bg-charcoal text-light">
+
+  <!-- Navbar -->
+  <nav class="bg-charcoal/95 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-zinc">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+          <div class="w-10 h-10 bg-energy rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <span class="font-display font-bold text-energy text-xl uppercase tracking-wider">De Kamp</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#over" class="text-steel text-sm uppercase tracking-wider hover:text-energy cursor-pointer transition-colors duration-200">Over</a>
+          <a href="#toestellen" class="text-steel text-sm uppercase tracking-wider hover:text-energy cursor-pointer transition-colors duration-200">Toestellen</a>
+          <a href="#fotos" class="text-steel text-sm uppercase tracking-wider hover:text-energy cursor-pointer transition-colors duration-200">Foto's</a>
+          <a href="#bezoek" class="bg-energy text-white px-5 py-2.5 rounded-lg font-semibold text-sm uppercase tracking-wider cursor-pointer hover:bg-energy-dark transition-colors duration-200">Route</a>
+        </div>
+        <button id="menuBtn" class="md:hidden p-2 cursor-pointer" aria-label="Menu">
+          <svg class="w-6 h-6 text-light" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-charcoal border-t border-zinc">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#over" class="block text-steel uppercase tracking-wider text-sm cursor-pointer">Over</a>
+        <a href="#toestellen" class="block text-steel uppercase tracking-wider text-sm cursor-pointer">Toestellen</a>
+        <a href="#fotos" class="block text-steel uppercase tracking-wider text-sm cursor-pointer">Foto's</a>
+        <a href="#bezoek" class="block bg-energy text-white px-5 py-2.5 rounded-lg font-semibold text-sm uppercase text-center cursor-pointer">Route</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center pt-16">
+    <div class="absolute inset-0">
+      <img src="images/google_place_1.jpg" alt="Beweegparcours De Kamp in Haps" class="w-full h-full object-cover">
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-3xl">
+        <p class="text-energy font-display text-lg uppercase tracking-widest mb-4">Buitensport · Haps</p>
+        <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-none mb-6">
+          Beweegparcours<br>De Kamp
+        </h1>
+        <p class="text-light/70 text-lg md:text-xl mb-10 max-w-xl">
+          Lekker sporten in de openlucht met een variatie aan houten toestellen. Gratis, 24/7 toegankelijk.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="https://maps.google.com/?q=Beweegparcours+De+Kamp+Haps" target="_blank" rel="noopener" class="bg-energy hover:bg-energy-dark text-white font-bold px-10 py-4 rounded-lg text-lg uppercase tracking-wider cursor-pointer transition-colors duration-200 inline-flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Route
+          </a>
+          <a href="#fotos" class="border-2 border-light/30 text-light hover:bg-light hover:text-charcoal font-bold px-10 py-4 rounded-lg text-lg uppercase tracking-wider cursor-pointer transition-all duration-200">
+            Foto's
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="bg-energy py-10">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-display font-bold text-white">5.0</div>
+          <div class="text-white/70 text-sm uppercase tracking-wider mt-1">Google ⭐</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-display font-bold text-white">24/7</div>
+          <div class="text-white/70 text-sm uppercase tracking-wider mt-1">Open</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-display font-bold text-white">Gratis</div>
+          <div class="text-white/70 text-sm uppercase tracking-wider mt-1">Toegang</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Over -->
+  <section id="over" class="py-24 bg-slate">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-energy text-sm uppercase tracking-widest mb-4">Over het parcours</p>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">Sporten in de openlucht</h2>
+          <p class="text-light/60 leading-relaxed mb-4 text-lg">
+            Lekker sporten in de openlucht met een variatie aan houten toestellen. Meestal rustig, dus je kunt er lekker ongestoord je workout doen.
+          </p>
+          <p class="text-light/60 leading-relaxed text-lg">
+            Het Beweegparcours De Kamp ligt aan de Kampsestraat 35 in Haps. Geschikt voor alle niveaus — van beginners tot gevorderden.
+          </p>
+        </div>
+        <div>
+          <img src="images/google_place_2.jpg" alt="Houten toestellen beweegparcours" class="rounded-lg w-full" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toestellen -->
+  <section id="toestellen" class="py-24 bg-charcoal">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <p class="text-energy text-sm uppercase tracking-widest mb-4">Faciliteiten</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Wat kun je verwachten</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+        <div class="feature-block bg-slate rounded-lg p-8 cursor-pointer">
+          <svg class="w-10 h-10 text-energy mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <h3 class="font-display text-xl font-bold text-white uppercase">Kracht</h3>
+          <p class="text-light/50 mt-2">Houten toestellen voor krachttraining</p>
+        </div>
+        <div class="feature-block bg-slate rounded-lg p-8 cursor-pointer">
+          <svg class="w-10 h-10 text-energy mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <h3 class="font-display text-xl font-bold text-white uppercase">Balans</h3>
+          <p class="text-light/50 mt-2">Evenwichtsoefeningen op balken</p>
+        </div>
+        <div class="feature-block bg-slate rounded-lg p-8 cursor-pointer">
+          <svg class="w-10 h-10 text-energy mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          <h3 class="font-display text-xl font-bold text-white uppercase">Cardio</h3>
+          <p class="text-light/50 mt-2">Hardlopen tussen de toestellen</p>
+        </div>
+        <div class="feature-block bg-slate rounded-lg p-8 cursor-pointer">
+          <svg class="w-10 h-10 text-energy mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>
+          <h3 class="font-display text-xl font-bold text-white uppercase">Natuur</h3>
+          <p class="text-light/50 mt-2">Midden in het groen</p>
+        </div>
+        <div class="feature-block bg-slate rounded-lg p-8 cursor-pointer">
+          <svg class="w-10 h-10 text-energy mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <h3 class="font-display text-xl font-bold text-white uppercase">Gratis</h3>
+          <p class="text-light/50 mt-2">Geen abonnement nodig</p>
+        </div>
+        <div class="feature-block bg-slate rounded-lg p-8 cursor-pointer">
+          <svg class="w-10 h-10 text-energy mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <h3 class="font-display text-xl font-bold text-white uppercase">24/7</h3>
+          <p class="text-light/50 mt-2">Altijd toegankelijk</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foto's -->
+  <section id="fotos" class="py-24 bg-slate">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <p class="text-energy text-sm uppercase tracking-widest mb-4">Beelden</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white">In actie</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="photo-card rounded-lg overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_1.jpg" alt="Beweegparcours overzicht" class="w-full h-64 md:h-80 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-lg overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_2.jpg" alt="Houten toestellen" class="w-full h-64 md:h-80 object-cover" loading="lazy">
+        </div>
+        <div class="photo-card rounded-lg overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+          <img src="images/google_place_3.jpg" alt="Sporten in de natuur" class="w-full h-64 md:h-80 object-cover" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="py-24 bg-charcoal">
+    <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <p class="text-energy text-sm uppercase tracking-widest mb-4">Reviews</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white">5.0 / 5 ⭐</h2>
+      </div>
+      <div class="space-y-6">
+        <div class="bg-slate rounded-lg p-8 border-l-4 border-energy">
+          <p class="text-light/70 text-lg leading-relaxed mb-4">"Lekker sporten in de openlucht met een variatie aan houten toestellen. Meestal rustig"</p>
+          <p class="text-energy font-display font-bold uppercase tracking-wider">Karin V · ⭐⭐⭐⭐⭐</p>
+        </div>
+        <div class="bg-slate rounded-lg p-8 border-l-4 border-electric">
+          <p class="text-light/70 text-lg leading-relaxed mb-4">"Geweldig"</p>
+          <p class="text-electric font-display font-bold uppercase tracking-wider">Urszula · ⭐⭐⭐⭐⭐</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bezoek -->
+  <section id="bezoek" class="py-24 bg-energy">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-8">Kom sporten</h2>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <div>
+                <h3 class="font-bold text-white">Adres</h3>
+                <p class="text-white/80">Kampsestraat 35, 5443 NJ Haps</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div>
+                <h3 class="font-bold text-white">Open</h3>
+                <p class="text-white/80">24 uur, 7 dagen per week</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <svg class="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div>
+                <h3 class="font-bold text-white">Gratis</h3>
+                <p class="text-white/80">Vrij toegankelijk voor iedereen</p>
+              </div>
+            </div>
+          </div>
+          <a href="https://maps.google.com/?q=Beweegparcours+De+Kamp+Kampsestraat+35+Haps" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-charcoal text-energy font-bold px-10 py-4 rounded-lg text-lg uppercase tracking-wider mt-10 cursor-pointer hover:bg-slate transition-colors duration-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            Google Maps
+          </a>
+        </div>
+        <div class="rounded-lg overflow-hidden shadow-2xl">
+          <iframe
+            src="https://maps.google.com/maps?q=Beweegparcours+De+Kamp+Kampsestraat+35+Haps&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Locatie Beweegparcours De Kamp"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal border-t border-zinc py-10">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 text-center">
+      <p class="font-display text-energy text-lg uppercase tracking-wider mb-2">Beweegparcours De Kamp</p>
+      <p class="text-steel text-sm mb-6">Kampsestraat 35, 5443 NJ Haps · 24/7 · Gratis</p>
+      <p class="text-zinc text-xs">Gebouwd door <a href="https://www.code-lieshout.nl" class="text-steel hover:text-energy cursor-pointer transition-colors duration-200">Code Lieshout</a></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Vergroot">
+  </div>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function() { document.getElementById('mobileMenu').classList.toggle('hidden'); });
+    function openLightbox(el) { const img=el.querySelector('img'); document.getElementById('lightboxImg').src=img.src; document.getElementById('lightboxImg').alt=img.alt; document.getElementById('lightbox').classList.add('active'); }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+    document.addEventListener('keydown', function(e) { if(e.key==='Escape') closeLightbox(); });
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function(e) { e.preventDefault(); const t=document.querySelector(this.getAttribute('href')); if(t){t.scrollIntoView({behavior:'smooth',block:'start'}); document.getElementById('mobileMenu').classList.add('hidden');} }); });
+  </script>
+</body>
+</html>
